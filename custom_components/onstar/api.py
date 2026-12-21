@@ -32,8 +32,8 @@ B2C_BASE = (
     "https://custlogin.gm.com/gmb2cprod.onmicrosoft.com/"
     "b2c_1a_seamless_mobile_signuporsignin/v2.0"
 )
-AUTHORIZE_URL = f"{B2C_BASE}/authorize"
-TOKEN_URL = f"{B2C_BASE}/token"
+AUTHORIZE_URL = f"{B2C_BASE.replace('/v2.0', '/oauth2/v2.0')}/authorize"
+TOKEN_URL = f"{B2C_BASE.replace('/v2.0', '/oauth2/v2.0')}/token"
 SCOPE = (
     f"https://gmb2cprod.onmicrosoft.com/{CLIENT_ID}/Test.Read "
     "openid profile offline_access"
