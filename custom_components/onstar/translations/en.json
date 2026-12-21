@@ -1,0 +1,145 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect OnStar",
+        "description": "GM blocks automated logins, so you sign in once in your own browser, using whatever verification GM normally asks you for. After that, Home Assistant renews the session by itself.",
+        "menu_options": {
+          "browser": "Sign in with my browser (recommended)",
+          "tokens": "Paste a microsoft_tokens.json"
+        }
+      },
+      "reauth_confirm": {
+        "title": "OnStar sign-in expired",
+        "description": "GM no longer accepts the saved session. Sign in again to keep the integration working.",
+        "menu_options": {
+          "browser": "Sign in with my browser",
+          "tokens": "Paste a microsoft_tokens.json"
+        }
+      },
+      "browser": {
+        "title": "Sign in to GM",
+        "description": "1. On a computer, open Chrome, Edge or Firefox and open the developer tools (F12) on the **Network** tab (in Chrome or Edge, also open the **Console**).\n2. In that tab, open [this GM sign-in link]({auth_url}) and sign in with your email, password and authenticator code.\n3. At the end the page tries to open `msauth.com.gm.myChevrolet://auth?code=...` and seems to stop. Find that address in the Console (\"Failed to launch...\") or in the last Network request (its **Location** header), copy the whole address and paste it below.\n\nThe code expires in a few minutes and works once. If it fails, this page gives you a fresh link.",
+        "data": {
+          "redirect_url": "Redirect address (msauth.com.gm.myChevrolet://auth?code=...)"
+        }
+      },
+      "tokens": {
+        "title": "Paste tokens",
+        "description": "Paste the full contents of a `microsoft_tokens.json` (from the OnStar2MQTT add-on's token folder or the OnStar Auth Token Saver Firefox extension), or just its refresh token.",
+        "data": {
+          "tokens": "microsoft_tokens.json contents"
+        }
+      },
+      "vehicle": {
+        "title": "Choose a vehicle",
+        "data": {
+          "vin": "Vehicle"
+        }
+      }
+    },
+    "error": {
+      "invalid_code": "GM didn't accept that sign-in code. Use the new link above and paste the address right after signing in.",
+      "invalid_tokens": "GM didn't accept those tokens (expired, revoked or malformed).",
+      "no_vehicles": "No vehicles were found on this OnStar account.",
+      "wrong_account": "That account doesn't have the vehicle this entry was set up for.",
+      "cannot_connect": "Couldn't reach GM. Check the logs and try again in a few minutes."
+    },
+    "abort": {
+      "already_configured": "This vehicle is already set up.",
+      "reauth_successful": "Signed in again."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "OnStar options",
+        "data": {
+          "scan_interval": "Update interval",
+          "run_minutes_per_start": "Engine run time per remote start (set by the vehicle)",
+          "allow_extension": "Allow a second start to extend the run time"
+        },
+        "data_description": {
+          "scan_interval": "How often to read diagnostics and the last known location. GM rate-limits; 30 minutes or more is safest.",
+          "run_minutes_per_start": "Most GM vehicles run 10 minutes per remote start; some newer ones run 15 or 20. Check your owner's manual.",
+          "allow_extension": "GM vehicles allow one extra remote start before the key must be used. Turn this off to keep runs to a single cycle."
+        }
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "remote_start": {
+        "name": "Remote start"
+      },
+      "cancel_remote_start": {
+        "name": "Stop remote start"
+      },
+      "honk_and_flash": {
+        "name": "Honk and flash"
+      },
+      "flash_lights": {
+        "name": "Flash lights"
+      },
+      "stop_alert": {
+        "name": "Stop horn and lights"
+      },
+      "lock_trunk": {
+        "name": "Lock trunk"
+      },
+      "unlock_trunk": {
+        "name": "Unlock trunk"
+      },
+      "refresh_location": {
+        "name": "Refresh location"
+      },
+      "refresh_data": {
+        "name": "Refresh data"
+      }
+    },
+    "lock": {
+      "doors": {
+        "name": "Doors"
+      }
+    },
+    "number": {
+      "remote_start_run_time": {
+        "name": "Remote start run time"
+      }
+    },
+    "sensor": {
+      "vehicle_health": {
+        "name": "Vehicle health"
+      },
+      "remote_start_ends": {
+        "name": "Remote start ends"
+      }
+    }
+  },
+  "services": {
+    "remote_start": {
+      "name": "Remote start",
+      "description": "Start the vehicle for a set number of minutes. Shorter than one cycle sends a stop at that time; longer uses GM's one-time extension, capped at the vehicle's limit.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Vehicle",
+          "description": "Needed only if you have more than one OnStar vehicle."
+        },
+        "minutes": {
+          "name": "Minutes",
+          "description": "How long to run. Defaults to the Remote start run time setting."
+        }
+      }
+    },
+    "cancel_remote_start": {
+      "name": "Stop remote start",
+      "description": "Turn off a remote-started vehicle and cancel any pending timers.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Vehicle",
+          "description": "Needed only if you have more than one OnStar vehicle."
+        }
+      }
+    }
+  }
+}

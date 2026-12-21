@@ -1,0 +1,13 @@
+{
+  "domain": "onstar",
+  "name": "OnStar (unofficial)",
+  "codeowners": [],
+  "config_flow": true,
+  "dependencies": [],
+  "documentation": "https://github.com/BigThunderSR/OnStarJS",
+  "integration_type": "device",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/BigThunderSR/OnStarJS/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}

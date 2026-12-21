@@ -1,0 +1,20 @@
+remote_start:
+  fields:
+    config_entry_id:
+      selector:
+        config_entry:
+          integration: onstar
+    minutes:
+      example: 15
+      selector:
+        number:
+          min: 1
+          max: 40
+          step: 1
+          unit_of_measurement: min
+cancel_remote_start:
+  fields:
+    config_entry_id:
+      selector:
+        config_entry:
+          integration: onstar
