@@ -4,10 +4,10 @@
   "codeowners": [],
   "config_flow": true,
   "dependencies": [],
-  "documentation": "https://github.com/BigThunderSR/OnStarJS",
+  "documentation": "https://github.com/Cabotco/OnStarJS",
   "integration_type": "device",
   "iot_class": "cloud_polling",
-  "issue_tracker": "https://github.com/BigThunderSR/OnStarJS/issues",
+  "issue_tracker": "https://github.com/Cabotco/OnStarJS/issues",
   "requirements": [],
   "version": "0.1.0"
 }
